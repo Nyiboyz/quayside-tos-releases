@@ -3,13 +3,18 @@
   "productName": "Quayside TOS",
   "version": "1.0.0",
   "description": "Cross-platform desktop client for Quayside TOS (Local VM, Cloud VPS HTTP/HTTPS, Cloudflare)",
+  "homepage": "https://github.com/Nyiboyz/quayside-tos-releases",
+  "author": {
+    "name": "Quayside TOS",
+    "email": "support@quayside-tos.local"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win",
-    "build:mac": "electron-builder --mac",
-    "build:linux": "electron-builder --linux",
-    "build:all": "electron-builder -mwl"
+    "build:win": "electron-builder --win --publish never",
+    "build:mac": "electron-builder --mac --publish never",
+    "build:linux": "electron-builder --linux --publish never",
+    "build:all": "electron-builder -mwl --publish never"
   },
   "devDependencies": {
     "electron": "^45.6.0",
@@ -77,6 +82,7 @@
     },
     "linux": {
       "category": "Office",
+      "maintainer": "Quayside TOS <support@quayside-tos.local>",
       "target": [
         {
           "target": "AppImage",
