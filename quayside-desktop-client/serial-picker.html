@@ -2,23 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Select Serial Device</title>
+<title>Select Connected Device</title>
 <style>
-  body{margin:0;padding:16px;background:#0a171c;color:#e8eef0;font:13.5px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-  h3{margin:0 0 6px;font-size:16px}
-  p{margin:0 0 12px;color:#93a7ae;font-size:12.5px}
-  .list{display:flex;flex-direction:column;gap:8px;max-height:250px;overflow:auto;margin-bottom:14px}
-  .item{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:10px 12px;border-radius:8px;border:1px solid #253c46;background:#12242c;color:#e8eef0;cursor:pointer;text-align:left}
-  .item:hover{border-color:#0e7c86;background:#0e7c8626}
-  .item b{font-size:14px}
-  .item small{color:#93a7ae;font-size:12px}
-  .foot{display:flex;justify-content:flex-end}
-  .cancel{padding:8px 14px;border-radius:8px;border:1px solid #253c46;background:transparent;color:#e8eef0;cursor:pointer}
+  :root{
+    --bg:#e4eaf1;
+    --card:#f7f9fc;
+    --surface:#edf2f7;
+    --navy:#1b365d;
+    --ink:#1e293b;
+    --mut:#5b6b7c;
+    --line:#cbd5e1;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:13.5px/1.45 'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  .hdr{
+    background:var(--navy);
+    color:#fff;
+    padding:14px 18px;
+  }
+  .hdr h3{margin:0;font-size:15px;font-weight:650}
+  .hdr p{margin:2px 0 0;font-size:12px;color:#b8c8dc}
+  .list{
+    flex:1;
+    padding:14px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    overflow:auto;
+  }
+  .item{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    width:100%;
+    padding:10px 13px;
+    border-radius:7px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    cursor:pointer;
+    text-align:left;
+    transition:border-color .15s,background .15s;
+  }
+  .item:hover{border-color:var(--navy);background:#f1f5f9}
+  .item b{font-size:13.5px;font-weight:600}
+  .item small{color:var(--mut);font-size:12px;margin-top:2px}
+  .foot{
+    padding:12px 16px;
+    background:var(--surface);
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:flex-end;
+  }
+  .cancel{
+    padding:7px 14px;
+    border-radius:7px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    font:600 13px/1.2 inherit;
+    cursor:pointer;
+  }
+  .cancel:hover{background:#e2e8f0}
 </style>
 </head>
 <body>
-  <h3>⚖ Select Serial Port</h3>
-  <p>Choose your weighbridge scale, ESC/POS printer, or serial RFID reader:</p>
+  <div class="hdr">
+    <h3>Select Connected Device</h3>
+    <p>Choose your weighbridge scale, thermal printer, or RFID reader</p>
+  </div>
   <div class="list" id="list"></div>
   <div class="foot"><button class="cancel" id="cancel">Cancel</button></div>
 <script>
