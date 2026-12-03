@@ -83,9 +83,9 @@ function normalizeUrl(mode, rawHost, protocol) {
   let proto = protocol || (mode === 'local' ? 'http' : 'https');
   if (mode === 'cloud') proto = 'https';
 
-  // For Local VM, default port 8787 if no port was typed
+  // For Local VM, default port 8080 if no port was typed
   if (mode === 'local' && !s.includes(':')) {
-    s = s + ':8787';
+    s = s + ':8080';
   }
   const u = new URL(`${proto}://${s}`);
   return u.origin;
@@ -256,7 +256,7 @@ function buildMenu() {
 function showLauncher(errorMessage = '') {
   currentMode = 'launcher';
   if (!mainWin) return;
-  mainWin.setTitle('Quayside TOS — Server Launcher');
+  mainWin.setTitle('Quayside TOS — Connect to Server');
   mainWin.loadFile(path.join(__dirname, 'launcher.html')).then(() => {
     if (errorMessage) {
       mainWin.webContents.send('launcher-error', errorMessage);
@@ -285,7 +285,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 620,
     title: 'Quayside TOS',
-    backgroundColor: '#0b2b36',
+    backgroundColor: '#e4eaf1',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -353,7 +353,7 @@ ipcMain.handle('cfg:test', async (_e, { mode, host, protocol }) => {
 ipcMain.handle('cfg:connect', async (_e, { mode, host, protocol, name, autoConnect }) => {
   const url = normalizeUrl(mode, host, protocol);
   const cfg = loadConfig();
-  const label = (name || '').trim() || (mode === 'local' ? `Local VM (${host})` : mode === 'vps' ? `Cloud VPS (${host})` : `Cloud (${host})`);
+  const label = (name || '').trim() || (mode === 'local' ? `Local Server (${host})` : mode === 'vps' ? `Cloud VPS (${host})` : `Quayside Cloud (${host})`);
   const entry = {
     id: `${mode}:${url}`,
     mode,
