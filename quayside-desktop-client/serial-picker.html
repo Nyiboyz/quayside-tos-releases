@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Select Serial Device</title>
+<style>
+  body{margin:0;padding:16px;background:#0a171c;color:#e8eef0;font:13.5px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  h3{margin:0 0 6px;font-size:16px}
+  p{margin:0 0 12px;color:#93a7ae;font-size:12.5px}
+  .list{display:flex;flex-direction:column;gap:8px;max-height:250px;overflow:auto;margin-bottom:14px}
+  .item{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:10px 12px;border-radius:8px;border:1px solid #253c46;background:#12242c;color:#e8eef0;cursor:pointer;text-align:left}
+  .item:hover{border-color:#0e7c86;background:#0e7c8626}
+  .item b{font-size:14px}
+  .item small{color:#93a7ae;font-size:12px}
+  .foot{display:flex;justify-content:flex-end}
+  .cancel{padding:8px 14px;border-radius:8px;border:1px solid #253c46;background:transparent;color:#e8eef0;cursor:pointer}
+</style>
+</head>
+<body>
+  <h3>⚖ Select Serial Port</h3>
+  <p>Choose your weighbridge scale, ESC/POS printer, or serial RFID reader:</p>
+  <div class="list" id="list"></div>
+  <div class="foot"><button class="cancel" id="cancel">Cancel</button></div>
+<script>
+window.quaysideClient.onSerialPorts((ports) => {
+  const list = document.getElementById('list');
+  list.innerHTML = ports.map((p) => {
+    const label = p.displayName || p.portName || p.portId;
+    const meta = [p.portName, p.vendorId ? `VID:${p.vendorId}` : '', p.productId ? `PID:${p.productId}` : ''].filter(Boolean).join(' · ');
+    return `<button class="item" data-id="${p.portId}"><b>${label}</b><small>${meta || p.portId}</small></button>`;
+  }).join('');
+  list.onclick = (e) => {
+    const b = e.target.closest('[data-id]');
+    if (b) window.quaysideClient.chooseSerialPort(b.dataset.id);
+  };
+});
+document.getElementById('cancel').onclick = () => window.quaysideClient.chooseSerialPort('');
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quayside TOS — Server Launcher</title>
+<style>
+  :root{--bg:#0a171c;--card:#12242c;--ink:#e8eef0;--mut:#93a7ae;--line:#253c46;--accent:#0e7c86;--ok:#22c55e;--bad:#ef4444}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#123440,var(--bg) 70%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 20px 50px #0006}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .brand b{font-size:20px;letter-spacing:.01em}
+  .sub{margin:0 0 18px;color:var(--mut);font-size:13px}
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .mbtn{background:#0d1c23;border:1.5px solid var(--line);border-radius:10px;padding:12px 8px;color:var(--ink);cursor:pointer;text-align:center;transition:.15s}
+  .mbtn:hover{border-color:var(--accent)}
+  .mbtn.on{background:#0e7c8626;border-color:var(--accent)}
+  .mbtn .ic{font-size:20px;display:block;margin-bottom:4px}
+  .mbtn b{display:block;font-size:13px}
+  .mbtn small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+  label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:12px}
+  input,select{width:100%;margin-top:5px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#0b181e;color:var(--ink);font-size:14px}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .row{display:flex;gap:8px;align-items:center}
+  .row > select{width:115px;flex:0 0 115px}
+  .chk{display:flex;align-items:center;gap:8px;margin:4px 0 14px;color:var(--ink);font-size:13px;cursor:pointer}
+  .chk input{width:auto;margin:0}
+  .acts{display:flex;gap:10px}
+  button.btn{flex:1;padding:11px 16px;border-radius:9px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+  button.btn:disabled{opacity:.55;cursor:wait}
+  button.sec{padding:11px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:13.5px;cursor:pointer}
+  .msg{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:13px;display:none}
+  .msg.ok{display:block;background:#22c55e1c;border:1px solid #22c55e66;color:#86efac}
+  .msg.bad{display:block;background:#ef44441c;border:1px solid #ef444466;color:#fca5a5}
+  .saved{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .saved h4{margin:0 0 8px;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .pitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b181e;margin-bottom:6px}
+  .pitem .pi{min-width:0;flex:1;cursor:pointer}
+  .pitem b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pitem small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pitem button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px}
+  .pitem button:hover{color:#fff;border-color:var(--accent)}
+  .hint{margin-top:10px;font-size:11.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span style="font-size:26px">⚓</span><b>Quayside TOS Desktop</b></div>
+  <p class="sub">Choose your server environment. Weighbridge scales, thermal printers, RFID, and cameras work automatically on HTTP LAN &amp; HTTPS.</p>
+
+  <div class="modes" id="modes">
+    <button type="button" class="mbtn on" data-m="local">
+      <span class="ic">🏢</span><b>Local VM</b><small>LAN IP (HTTP)</small>
+    </button>
+    <button type="button" class="mbtn" data-m="vps">
+      <span class="ic">🖥️</span><b>Cloud VPS VM</b><small>HTTP or HTTPS</small>
+    </button>
+    <button type="button" class="mbtn" data-m="cloud">
+      <span class="ic">☁️</span><b>Cloud (Cloudflare)</b><small>HTTPS Domain</small>
+    </button>
+  </div>
+
+  <form id="f">
+    <label id="hostLbl">Server Address *
+      <div class="row">
+        <select id="proto">
+          <option value="http">http://</option>
+          <option value="https">https://</option>
+        </select>
+        <input id="host" placeholder="192.168.1.50:8787" required autofocus>
+      </div>
+    </label>
+
+    <label>Profile Name (optional)
+      <input id="pname" placeholder="e.g. Jetty 1 Weighbridge">
+    </label>
+
+    <label class="chk">
+      <input type="checkbox" id="auto" checked>
+      Remember this server and connect automatically next time
+    </label>
+
+    <div class="acts">
+      <button type="button" class="sec" id="testBtn">Test Connection</button>
+      <button type="submit" class="btn" id="goBtn">Connect →</button>
+    </div>
+  </form>
+
+  <div id="msg" class="msg"></div>
+
+  <div class="saved" id="savedBox" style="display:none">
+    <h4>Saved Servers</h4>
+    <div id="savedList"></div>
+  </div>
+
+  <div class="hint">Tip: Press <b>Ctrl+Shift+S</b> (or <b>Cmd+Shift+S</b> on Mac) anytime inside Quayside TOS to switch servers.</div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let mode = 'local';
+
+const MODE_UI = {
+  local: { proto: 'http', lockProto: false, ph: '192.168.1.50:8787 (port 8787 auto-added)', lbl: 'Local VM IP Address *' },
+  vps:   { proto: 'https', lockProto: false, ph: 'vps.yourterminal.com or 203.0.113.10:8787', lbl: 'Cloud VPS Domain or IP *' },
+  cloud: { proto: 'https', lockProto: true,  ph: 'tos.yourterminal.com', lbl: 'Cloudflare Domain URL *' }
+};
+
+function setMode(m, keepHost = false) {
+  mode = m;
+  document.querySelectorAll('.mbtn').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  const ui = MODE_UI[m];
+  $('#proto').value = ui.proto;
+  $('#proto').disabled = ui.lockProto;
+  $('#host').placeholder = ui.ph;
+  $('#hostLbl').firstChild.textContent = ui.lbl;
+  if (!keepHost) $('#host').focus();
+}
+
+function showMsg(text, ok) {
+  const el = $('#msg');
+  el.textContent = text;
+  el.className = 'msg ' + (ok ? 'ok' : 'bad');
+}
+
+function renderProfiles(cfg) {
+  const list = cfg.profiles || [];
+  $('#savedBox').style.display = list.length ? 'block' : 'none';
+  $('#savedList').innerHTML = list.map((p, i) => `
+    <div class="pitem">
+      <div class="pi" data-pick="${i}">
+        <b>${p.name}</b>
+        <small>${p.url}</small>
+      </div>
+      <button type="button" data-go="${i}">Open</button>
+      <button type="button" data-del="${p.url}" title="Remove">✕</button>
+    </div>
+  `).join('');
+
+  $('#savedList').onclick = async (e) => {
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const next = await window.quaysideClient.deleteProfile(del.dataset.del);
+      return renderProfiles(next);
+    }
+    const go = e.target.closest('[data-go]');
+    if (go) {
+      const p = list[+go.dataset.go];
+      if (!p) return;
+      await window.quaysideClient.connect({ mode: p.mode, host: p.url, protocol: p.protocol, name: p.name, autoConnect: $('#auto').checked });
+      return;
+    }
+    const pick = e.target.closest('[data-pick]');
+    if (pick) {
+      const p = list[+pick.dataset.pick];
+      if (!p) return;
+      setMode(p.mode || 'local', true);
+      $('#proto').value = p.protocol || 'https';
+      $('#host').value = p.host || p.url.replace(/^https?:\/\//, '');
+      $('#pname').value = p.name || '';
+    }
+  };
+}
+
+document.querySelectorAll('.mbtn').forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
+
+$('#testBtn').onclick = async () => {
+  showMsg('Testing connection…', true);
+  const res = await window.quaysideClient.testConnection({ mode, host: $('#host').value, protocol: $('#proto').value });
+  if (res.ok) showMsg(`✔ Connected to ${res.name} (${res.url})`, true);
+  else showMsg(`✖ Connection failed: ${res.error}`, false);
+};
+
+$('#f').onsubmit = async (e) => {
+  e.preventDefault();
+  $('#goBtn').disabled = true;
+  try {
+    const res = await window.quaysideClient.connect({
+      mode,
+      host: $('#host').value,
+      protocol: $('#proto').value,
+      name: $('#pname').value,
+      autoConnect: $('#auto').checked
+    });
+    showMsg(res.needsRelaunch ? 'Unlocking local hardware origin & restarting…' : 'Connecting…', true);
+  } catch (err) {
+    showMsg(err.message || 'Invalid server address', false);
+    $('#goBtn').disabled = false;
+  }
+};
+
+window.quaysideClient.onLauncherError((msg) => showMsg(msg, false));
+
+(async () => {
+  const cfg = await window.quaysideClient.getConfig();
+  $('#auto').checked = cfg.autoConnect !== false;
+  if (cfg.active) {
+    setMode(cfg.active.mode || 'local', true);
+    $('#proto').value = cfg.active.protocol || 'http';
+    $('#host').value = cfg.active.host || cfg.active.url.replace(/^https?:\/\//, '');
+    $('#pname').value = cfg.active.name || '';
+  }
+  renderProfiles(cfg);
+})();
+</script>
+</body>
+</html>
