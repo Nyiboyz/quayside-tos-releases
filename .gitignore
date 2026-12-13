@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+.vercel/
+dist/
+*.db
+*.db-wal
+*.db-shm
+*.qsp
+backups/
+.DS_Store
